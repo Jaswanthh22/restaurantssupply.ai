@@ -1,0 +1,112 @@
+{
+  "conversation": {
+    "id": 13,
+    "customer_id": 3,
+    "created_at": 1796233416.333539
+  },
+  "messages": [
+    {
+      "id": 41,
+      "conversation_id": 13,
+      "request_id": "9527bfd2d62b",
+      "role": "user",
+      "text": "I need 30 kg basmati rice and 20 litres of cooking oil delivered to 21 Lake Road, Mumbai.",
+      "payload": {},
+      "created_at": 1796233416.334476
+    },
+    {
+      "id": 42,
+      "conversation_id": 13,
+      "request_id": "9527bfd2d62b",
+      "role": "assistant",
+      "text": "Order placed successfully. Orders #16, #17 are confirmed: 30 kg Premium Basmati Rice + 20 litre Cooking Oil for ₹8,000.00.",
+      "payload": {
+        "request_id": "9527bfd2d62b",
+        "status": "completed",
+        "code": "order_confirmed",
+        "message": "Order placed successfully. Orders #16, #17 are confirmed: 30 kg Premium Basmati Rice + 20 litre Cooking Oil for ₹8,000.00.",
+        "missing": null,
+        "conflicts": null,
+        "cancellable": null,
+        "usage": {
+          "cost_inr": 0.0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "ai_calls": 5,
+          "cache_hits": 5,
+          "conversation_cost_inr": 0.0,
+          "conversation_tokens": 0,
+          "user_today_inr": 0.399126,
+          "user_budget_inr": 20.0
+        },
+        "warnings": null,
+        "missing_key": null,
+        "order": {
+          "id": 16,
+          "product": "Premium Basmati Rice",
+          "quantity": 30,
+          "unit": "kg",
+          "total": 3600.0,
+          "status": "confirmed"
+        },
+        "orders": [
+          {
+            "id": 16,
+            "product": "Premium Basmati Rice",
+            "quantity": 30,
+            "unit": "kg",
+            "total": 3600.0,
+            "status": "confirmed"
+          },
+          {
+            "id": 17,
+            "product": "Cooking Oil",
+            "quantity": 20,
+            "unit": "litre",
+            "total": 4400.0,
+            "status": "confirmed"
+          }
+        ]
+      },
+      "created_at": 1796233416.365566
+    }
+  ],
+  "orders": [
+    {
+      "id": 16,
+      "conversation_id": 13,
+      "customer_id": 3,
+      "product_id": 1,
+      "quantity": 30,
+      "unit": "kg",
+      "unit_price": 120.0,
+      "discount_pct": 0.0,
+      "total": 3600.0,
+      "delivery_address": "21 Lake Road, Mumbai",
+      "delivery_date": null,
+      "status": "confirmed",
+      "idempotency_key": "64cd6aa682ae44d31495799393782263:80f7a08bcae246929c0fb948665c6407",
+      "request_id": "9527bfd2d62b",
+      "created_at": 1796233416.3650718,
+      "updated_at": 1796233416.3650718
+    },
+    {
+      "id": 17,
+      "conversation_id": 13,
+      "customer_id": 3,
+      "product_id": 2,
+      "quantity": 20,
+      "unit": "litre",
+      "unit_price": 220.0,
+      "discount_pct": 0.0,
+      "total": 4400.0,
+      "delivery_address": "21 Lake Road, Mumbai",
+      "delivery_date": null,
+      "status": "confirmed",
+      "idempotency_key": "6d3484c4183998df184a6d23f7ddaebd:2627bb7be1d24590a522ab6e388d1472",
+      "request_id": "9527bfd2d62b",
+      "created_at": 1796233416.3651788,
+      "updated_at": 1796233416.3651788
+    }
+  ]
+}

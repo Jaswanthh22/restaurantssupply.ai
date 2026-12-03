@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='8' width='4' height='7' fill='%23257de0'/%3E%3Crect x='6' y='4' width='4' height='11' fill='%23257de0'/%3E%3Crect x='11' y='1' width='4' height='14' fill='%23257de0'/%3E%3C/svg%3E">
+<title>AI Operations · RestaurantSupply AI</title>
+<style>
+:root{color-scheme:light;--bg:#eef1ee;--card:#fff;--ink:#16211d;--mute:#5c6b65;--line:#d9e0dc;--brand:#0f5c4a;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--track:#cce3fd;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--okt:#006c10;--badt:#b42318}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1412;--card:#17201d;--ink:#e6eeea;--mute:#93a39c;--line:#2a3733;--brand:#3fb391;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--track:#0e3d7e;--okt:#6fd3a0;--badt:#ff9c92}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Avenir Next",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:16px}.sp{flex:1}.mute{color:var(--mute)}a{color:var(--brand)}
+.bar{display:flex;gap:8px;align-items:center;padding:12px 20px 0;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}button{font:inherit;cursor:pointer}
+nav button{border:1px solid transparent;background:none;padding:7px 12px;border-radius:8px;color:var(--mute)}nav button[aria-selected=true]{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:600}
+button.sec,select{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px}
+button.sec:disabled{opacity:.5}
+main{max-width:1240px;margin:0 auto;padding:12px 20px 48px;transition:opacity .15s}main.busy{opacity:.5}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;grid-column:span 12}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+@media(max-width:900px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+h2{font-size:14px;margin:0;font-weight:600}.sub{color:var(--mute);font-size:12.5px;margin:2px 0 12px}
+.tile .l{color:var(--mute);font-size:12.5px}.tile .v{font-size:25px;font-weight:600;line-height:1.25;margin-top:2px}.tile .n{color:var(--mute);font-size:12.5px}
+.meter{height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;border-radius:5px;background:var(--s1)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mute);font-weight:500;white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto}.mono{font:12px ui-monospace,Menlo,Consolas,monospace}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0 0}.legend span{display:inline-flex;gap:6px;align-items:center}.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.hb{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:6px 10px;align-items:center;font-size:13px}.hb .nm{overflow-wrap:anywhere}.hb .tr{display:flex;align-items:center;gap:8px;min-height:22px}.hb .tr i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}.hb .tr:hover i,.hb .tr:focus i{filter:brightness(1.12)}.hb .tr b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}.st.good::before{background:var(--good)}.st.warn::before{background:var(--warn)}.st.crit::before{background:var(--crit)}
+.note{border:1px solid var(--line);background:var(--card);border-left:3px solid var(--warn);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:13px}
+.empty{color:var(--mute);padding:18px 0;font-size:13px}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--mute);font-size:11px}
+svg .hit{fill:transparent}svg .hit:hover,svg .hit:focus{fill:var(--ink);fill-opacity:.06;outline:none}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.16);z-index:9;max-width:260px}#tip[hidden]{display:none}#tip div{display:flex;gap:8px;align-items:center}#tip .k{width:12px;height:3px;border-radius:2px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mute);font-size:12.5px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.err{color:var(--badt)}
+</style>
+</head>
+<body>
+<header><b>AI Operations</b><span class="mute">RestaurantSupply AI</span><span class="mute" id="mode"></span><span class="sp"></span><a id="back" href="/">Back to procurement</a></header>
+<div class="bar"><nav id="nav" role="tablist"></nav><span class="sp"></span>
+<select id="range" aria-label="Time range"><option value="24">Last 24 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select>
+<button class="sec" id="refresh">Refresh</button></div>
+<main id="view"><p class="empty">Loading…</p></main>
+<div id="tip" hidden></div>
+<script>
+// Standalone page (/dashboard, reads the API) or embedded by Streamlit, which injects window.__DATA__.
+const EMBED = window.__DATA__ || null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const token = EMBED ? null : sessionStorage.getItem("rs_token");
+let me = null; try { me = JSON.parse(sessionStorage.getItem("rs_me") || "null"); } catch (e) {}
+const TABS = [["cost", "Cost & budget"], ["tokens", "Tokens & context"], ["models", "Models & routing"], ["rel", "Reliability & security"], ["flow", "Workflow & outcomes"]];
+let tab = TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : "cost", D = EMBED, charts = {};
+const SLOT = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+
+const int = v => Math.round(v || 0).toLocaleString("en-IN");
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e4 ? (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : int(v);
+const inr = v => v == null ? "–" : "₹" + Number(v).toLocaleString("en-IN", v !== 0 && Math.abs(v) < 1 ? {maximumSignificantDigits: 3} : {maximumFractionDigits: 2});
+const pct = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d).replace(/\.0+$/, "") + "%";
+const words = s => String(s ?? "").replace(/_/g, " ");
+const when = t => new Date(t * 1000).toLocaleString([], {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+const bucketLabel = t => D.bucket_seconds === 3600 ? new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})
+  : new Date(t * 1000).toLocaleDateString([], {day: "numeric", month: "short", timeZone: "UTC"});
+
+const card = (title, sub, body, span = "") => `<section class="card ${span}"><h2>${esc(title)}</h2><p class="sub">${esc(sub)}</p>${body}</section>`;
+const tile = (l, v, n, span = "c3") => `<section class="card tile ${span}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="n">${n || "&nbsp;"}</div></section>`;
+const empty = t => `<p class="empty">${esc(t)}</p>`;
+const st = (kind, label) => `<span class="st ${kind}">${esc(label)}</span>`;
+function table(cols, rows, none = "No records in this range.") {
+  if (!rows.length) return empty(none);
+  return `<div class="tbl"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ""}">${esc(c[0])}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] || ""}">${c[1](r)}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+}
+function hbars(rows, fmt = int, color = "var(--s1)", none = "No records in this range.") { // [{name, value, color?}]
+  rows = rows.filter(r => r.value > 0);
+  if (!rows.length) return empty(none);
+  const max = Math.max(...rows.map(r => r.value));
+  return `<div class="hb">${rows.map(r => `<span class="nm">${esc(words(r.name))}</span><span class="tr" tabindex="0" data-tip="${esc(JSON.stringify([words(r.name), [[fmt(r.value), r.note || ""]]]))}"><i style="width:${(r.value / max * 70).toFixed(2)}%;background:${r.color || color}"></i><b>${esc(fmt(r.value))}</b></span>`).join("")}</div>`;
+}
+const legend = items => `<div class="legend">${items.map(i => `<span><i class="sw" style="background:${i.color}"></i>${esc(i.name)}</span>`).join("")}</div>`;
+function niceTicks(max, whole) {
+  if (max <= 0) return [0, 1];
+  const raw = max / 4, p = 10 ** Math.floor(Math.log10(raw));
+  let s = [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= raw);
+  if (whole) s = Math.max(1, Math.ceil(s));
+  const out = []; for (let v = 0; v < max + s * .999; v += s) out.push(+v.toPrecision(8)); return out;
+}
+// Stacked columns. series: [{name, color, values}]. The data table under each chart carries every value.
+function columns(id, series, fmt, axis, whole) {
+  series = series.filter(s => s.values.some(v => v > 0));
+  if (!series.length) return empty("No AI calls in this range yet.");
+  const n = D.buckets.length, W = 760, H = 230, L = 56, B = 24, T = 8, iw = W - L - 4, ih = H - B - T;
+  const totals = D.buckets.map((_, i) => series.reduce((a, s) => a + s.values[i], 0));
+  const ticks = niceTicks(Math.max(...totals), whole), top = ticks[ticks.length - 1], y = v => T + ih - v / top * ih;
+  const slot = iw / n, bw = Math.min(24, slot * .62);
+  let g = ticks.map(t => `<line x1="${L}" x2="${W - 4}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${esc(axis(t))}</text>`).join("");
+  const every = Math.ceil(n / 8);
+  D.buckets.forEach((b, i) => {
+    const x = L + slot * i + (slot - bw) / 2; let base = 0;
+    const parts = series.filter(s => s.values[i] > 0);
+    parts.forEach((s, k) => {
+      const y0 = y(base), y1 = y(base + s.values[i]), last = k === parts.length - 1, gap = k ? 2 : 0;
+      base += s.values[i]; const h = Math.max(0.8, y0 - y1 - gap), r = last ? Math.min(4, h, bw / 2) : 0, yt = y0 - gap - h;
+      g += `<path d="M${x},${yt + h}V${yt + r}Q${x},${yt} ${x + r},${yt}H${x + bw - r}Q${x + bw},${yt} ${x + bw},${yt + r}V${yt + h}Z" fill="${s.color}"/>`;
+    });
+    if (i % every === 0) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(bucketLabel(b))}</text>`;
+    const tip = [bucketLabel(b), [...parts.map(s => [fmt(s.values[i]), s.name, s.color]), ...(parts.length > 1 ? [[fmt(totals[i]), "total"]] : []), ...(parts.length ? [] : [["0", "no calls"]])]];
+    g += `<rect class="hit" x="${L + slot * i}" y="${T}" width="${slot}" height="${ih}" ${parts.length ? 'tabindex="0"' : ""} data-tip="${esc(JSON.stringify(tip))}"/>`;
+  });
+  const rows = D.buckets.map((b, i) => ({b, i})).filter(r => totals[r.i] > 0);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(id)}">${g}</svg>${series.length > 1 ? legend(series) : ""}
+    <details><summary>Show data table</summary>${table([["Period", r => esc(bucketLabel(r.b))], ...series.map(s => [s.name, r => esc(fmt(s.values[r.i])), "num"])], rows)}</details>`;
+}
+function modelSeries(map) { // colour follows the model's position in the registry; a 5th+ model folds into Other
+  const out = D.models.slice(0, D.models.length > 4 ? 3 : 4).map((m, i) => ({name: m, color: SLOT[i], values: map[m]}));
+  if (D.models.length > 4) out.push({name: "other models", color: SLOT[3], values: D.buckets.map((_, i) => D.models.slice(3).reduce((a, m) => a + map[m][i], 0))});
+  return out;
+}
+
+const V = {
+  cost() {
+    const c = D.cost, used = c.budget_inr ? c.spent_today_inr / c.budget_inr : 1, over = used >= 1, near = used >= .8;
+    const color = over ? "var(--crit)" : near ? "var(--warn)" : "var(--s1)";
+    const state = over ? st("crit", "Budget exhausted: new AI calls are blocked") : near ? st("warn", "Over 80% of today's budget used") : st("good", "Within budget");
+    return `<div class="grid">
+      ${card("Project budget today", "Resets at 00:00 UTC. Every call reserves its worst-case cost before it runs.", `<div class="tile"><div class="v">${inr(c.spent_today_inr)} <span class="mute" style="font-size:15px;font-weight:400">of ${inr(c.budget_inr)} (${pct(used, 2)})</span></div></div>
+        <div class="meter" role="meter" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(used * 100))}"><i style="width:${Math.min(100, used * 100)}%;background:${color}"></i></div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">${state}<span class="mute">${inr(c.remaining_inr)} remaining</span><span class="mute">Projected by midnight at today's pace: ${inr(c.projected_today_inr)}</span></div>`)}
+      ${tile("Cost per request", inr(c.per_request_inr), "user requests only")}
+      ${tile("Saved by cache", inr(c.saved_inr), `${int(c.cache_hits)} hits, ${pct(c.cache_hit_rate)} of answered calls`)}
+      ${tile("Calls stopped by budget", int(c.budget_blocks), `${int(c.requests_blocked)} requests refused before spending`)}
+      ${tile("Actual vs reserved", c.estimate_inr ? pct(c.estimated_actual_inr / c.estimate_inr, 0) : "–", `${inr(c.estimated_actual_inr)} spent of ${inr(c.estimate_inr)} reserved`)}
+      ${card("AI spend over time", "Cost in INR, stacked by model", columns("AI spend over time", modelSeries(c.series), inr, inr), "c8")}
+      ${card("Spend by pipeline stage", "Where the money goes", hbars(c.by_stage.map(s => ({name: s.stage, value: s.cost_inr, note: `${int(s.calls)} calls`})), inr), "c4")}
+      ${card("Spend by user", `Each user is capped at ${inr(c.user_budget_inr)} per day`, table([["User", r => esc(r.name)], ["Role", r => esc(r.role)], ["Calls", r => int(r.calls), "num"], ["Tokens", r => int(r.tokens), "num"], ["Cost", r => inr(r.cost_inr), "num"], ["Today", r => inr(r.today_inr), "num"], ["Daily cap used", r => pct(c.user_budget_inr ? r.today_inr / c.user_budget_inr : null, 2), "num"]], c.by_user, "No usage attributed to a user in this range."))}</div>`;
+  },
+  tokens() {
+    const t = D.tokens;
+    return `<div class="grid">
+      ${tile("Input tokens", compact(t.in), "reported by providers")}${tile("Output tokens", compact(t.out), "includes reasoning tokens")}
+      ${tile("Tokens per request", t.per_request == null ? "–" : int(t.per_request), "input and output")}
+      ${tile("Long inputs condensed", int(t.condensed_count), `prompts shortened by ${compact(t.tokens_avoided)} tokens`)}
+      ${card("Token usage over time", "Input and output tokens across all models", columns("Token usage over time", [{name: "Input", color: SLOT[0], values: t.series_in}, {name: "Output", color: SLOT[1], values: t.series_out}], int, compact, true), "c8")}
+      ${card("Tokens by pipeline stage", "Input plus output", hbars(D.cost.by_stage.map(s => ({name: s.stage, value: s.tokens_in + s.tokens_out, note: `${int(s.tokens_in)} in, ${int(s.tokens_out)} out`})).sort((a, b) => b.value - a.value)), "c4")}
+      ${card("Context window use", "Largest prompt sent to each model against its window", table([["Model", r => esc(r.model)], ["Largest prompt", r => int(r.peak_prompt_tokens), "num"], ["Window", r => int(r.context_tokens), "num"], ["Used", r => pct(r.utilization), "num"], ["", r => `<div class="meter" style="margin:5px 0;min-width:70px"><i style="width:${Math.min(100, r.utilization * 100)}%"></i></div>`]], t.window), "c5")}
+      ${card("Long-context handling", `Inputs above ${int(t.input_limit)} tokens are chunked, summarised in parallel, and the last chunk kept verbatim`, table([["Request", r => `<span class="mono">${esc(r.request_id)}</span>`], ["Before", r => int(r.original_tokens), "num"], ["After", r => int(r.final_tokens), "num"], ["Kept", r => pct(r.original_tokens ? r.final_tokens / r.original_tokens : null, 0), "num"], ["Chunks", r => int(r.chunks ?? r.document?.chunks), "num"], ["Fallbacks", r => int((r.extractive_fallbacks || 0) + (r.document?.extractive_fallbacks || 0)), "num"]], t.condensed, "No input exceeded the limit in this range."), "c7")}</div>`;
+  },
+  models() {
+    const r = D.routing, b = r.benchmark, bars = o => Object.entries(o).filter(e => e[0] !== "null").map(([name, value]) => ({name, value})).sort((x, y) => y.value - x.value);
+    const warn = !r.arbiter_possible ? `<p class="note">${D.providers.length} provider configured. ${r.independent_possible ? "Verification is independent, but there is no third provider for arbitration." : "Independent verification is not possible, so every order goes to human review."}</p>` : "";
+    const run = !EMBED && me && me.role === "admin" ? `<button class="sec" id="bench">Run comparison</button>` : "";
+    return warn + `<div class="grid">
+      ${card("Model performance", "User requests in this range; evaluation and comparison runs excluded", table([["Model", x => `${esc(x.model)}<br><span class="mute">${esc(x.vendor_model)}</span>`], ["Tier", x => esc(x.tier) + (x.open_weight ? ", open-weight" : "")], ["Calls", x => int(x.calls), "num"], ["Cached", x => int(x.cache_hits), "num"], ["Success", x => pct(x.success_rate), "num"], ["p50 ms", x => int(x.p50_ms), "num"], ["p95 ms", x => int(x.p95_ms), "num"], ["Tokens", x => int(x.tokens), "num"], ["Cost", x => inr(x.cost_inr), "num"], ["₹ per 1M in / out", x => x.in_per_m == null ? "–" : `${int(x.in_per_m)} / ${int(x.out_per_m)}`, "num"]], r.table))}
+      ${card("Chosen as extractor", "First choice per request", hbars(bars(r.extractor)), "c4")}${card("Chosen as verifier", "Independent second reader", hbars(bars(r.verifier)), "c4")}${card("Task complexity", "Drives model choice", hbars(bars(r.complexity)), "c4")}
+      ${card("Why models were selected", "Recorded by the router for every request", table([["Reason", x => esc(x.reason)], ["Requests", x => int(x.count), "num"]], r.reasons))}
+      ${card("Model comparison", b ? `${b.cases} labelled tasks per model, run ${when(b.ran_at)}${b.simulated ? " (offline mock models)" : ""}` : "Same labelled tasks through every configured model", (b ? table([["Model", x => `${esc(x.model)}<br><span class="mute">${esc(x.vendor_model)}</span>`], ["Field accuracy", x => pct(x.field_accuracy), "num"], ["Valid JSON", x => pct(x.valid_rate), "num"], ["Errors", x => int(x.errors), "num"], ["Avg ms", x => x.avg_latency_ms == null ? "–" : x.avg_latency_ms < 10 ? x.avg_latency_ms.toFixed(1) : int(x.avg_latency_ms), "num"], ["Tokens", x => int(x.tokens_in + x.tokens_out), "num"], ["Cost", x => inr(x.cost_inr), "num"], ["Missed", x => esc(x.cases.filter(c => c.wrong.length).map(c => `${c.case} (${c.wrong.join(", ")})`).join("; ") || "none")]], b.models) : empty("No comparison has been run yet.")) + `<p>${run} <span class="err" id="berr"></span></p>`)}</div>`;
+  },
+  rel() {
+    const r = D.reliability, v = r.verification, val = Object.entries(r.validation).map(([stage, x]) => ({stage, ...x}));
+    const ver = [["agree", "Agreed", "var(--good)"], ["disagree", "Disagreed", "var(--crit)"], ["not_independent", "Same provider", "var(--warn)"], ["unavailable", "Verifier unavailable", "var(--warn)"]];
+    return `<div class="grid">
+      ${tile("Call success rate", pct(r.success_rate), `${int(r.failed)} of ${int(r.calls)} attempts failed`)}${tile("Retried attempts", int(r.retries), "timeouts, rate limits, outages")}
+      ${tile("Served by fallback", int(r.fallbacks), "answered by a later model in the chain")}${tile("Injection attempts flagged", int(r.injection_requests), `${int(r.leaks_blocked)} prompt leaks blocked`)}
+      ${card("Provider failures", "Failed attempts by cause", hbars(Object.entries(r.failures_by_status).map(([name, value]) => ({name, value})), int, "var(--s1)", "No provider failures in this range."), "c4")}
+      ${card("Multi-model verification", `Arbitrated: ${int(r.arbitrations)}. Re-verified on another provider: ${int(r.reverified)}`, hbars(ver.map(([k, name, color]) => ({name, value: v[k] || 0, color})), int, "", "No verified requests in this range."), "c4")}
+      ${card("Injection patterns", "Matched in messages and documents", hbars(Object.entries(r.injection_types).map(([name, value]) => ({name, value})).sort((a, b) => b.value - a.value), int, "var(--s1)", "No injection patterns in this range."), "c4")}
+      ${card("Schema validation", "Structured outputs checked before use; at most 2 retries", table([["Stage", x => esc(x.stage)], ["Valid", x => int(x.ok), "num"], ["Rejected", x => int(x.invalid), "num"], ["Valid share", x => x.invalid ? st("warn", pct(x.ok / (x.ok + x.invalid))) : st("good", "100%")]], val), "c6")}
+      ${card("Circuit breakers", "Opens after 3 consecutive failures, for 30 seconds", table([["Provider", x => esc(x[0])], ["State", x => x[1].open ? st("crit", "Open: skipped") : st("good", "Closed")], ["Recent failures", x => int(x[1].failures), "num"]], Object.entries(r.breaker)), "c6")}
+      ${card("Content guards", "Deterministic checks around the models", table([["Guard", x => esc(x[0])], ["Triggered", x => int(x[1]), "num"]], [["Contradictory values flagged", r.conflicts], ["Ungrounded answers blocked", r.grounding_blocked], ["System prompt leaks blocked", r.leaks_blocked], ["Injection attempts flagged", r.injection_requests]]))}</div>`;
+  },
+  flow() {
+    const w = D.workflow, o = w.outcomes, e = D.evaluation, ok = w.orders.confirmed || {n: 0, total: 0};
+    const out = [["completed", "var(--good)"], ["pending_approval", "var(--warn)"], ["needs_clarification", "var(--s1)"], ["rejected", "var(--crit)"], ["failed", "var(--crit)"]];
+    const stKind = s => s === "completed" ? "good" : s === "rejected" || s === "failed" ? "crit" : "warn";
+    return `<div class="grid">
+      ${tile("Requests", int(w.requests), "in range")}${tile("Orders confirmed", int(ok.n), `${inr(ok.total || 0)} order value`)}${tile("Waiting for approval", int(w.pending_approvals), `${int(w.human_decisions.approved)} approved, ${int(w.human_decisions.rejected)} rejected`)}
+      ${tile("Evaluation tasks", e ? `${e.summary.passed} / ${e.summary.total}` : "Not run", e ? `last run ${when(e.saved_at)}` : "run from the Evaluation tab")}
+      ${card("Requests reaching each stage", "From user input to confirmation; questions and clarifications stop before business rules", hbars(w.stages.map(s => ({name: s.label, value: s.requests}))), "c6")}
+      ${card("Outcomes", "Final status of every request", hbars(out.map(([name, color]) => ({name, value: o[name] || 0, color}))), "c6")}
+      ${card("Business rules that stopped or held a request", "The backend decides, whatever the model recommended", table([["Rule", x => esc(words(x.rule))], ["Effect", x => x.severity === "block" ? st("crit", "Rejected") : st("warn", "Sent to human")], ["Times", x => int(x.count), "num"]], w.rules, "No rule was violated in this range."), "c6")}
+      ${card("Result codes", "Why requests ended the way they did", hbars(w.codes.map(c => ({name: c.code, value: c.count}))), "c6")}
+      ${card("Recent requests", EMBED ? "Latest 25" : "Select a request to see its full trace", table([["Request", x => EMBED ? `<span class="mono">${esc(x.request_id)}</span>` : `<button class="sec mono" data-trace="${esc(x.request_id)}">${esc(x.request_id)}</button>`], ["Time", x => esc(when(x.ts))], ["Actor", x => esc(x.actor)], ["Outcome", x => st(stKind(x.status), words(x.status))], ["Code", x => esc(words(x.code))], ["Tokens", x => int(x.tokens), "num"], ["Cost", x => inr(x.cost_inr), "num"]], w.recent) + `<div id="trace"></div>`)}
+      ${e ? card("Mandatory evaluation", `Providers: ${(e.providers || []).join(", ")}`, table([["Task", x => x.id], ["Name", x => esc(x.name)], ["Result", x => x.passed ? st("good", "Pass") : st("crit", "Fail")]], e.tasks)) : ""}</div>`;
+  }
+};
+async function trace(rid) {
+  const box = $("#trace"); box.innerHTML = empty("Loading trace…");
+  try {
+    const t = await api("/trace/" + encodeURIComponent(rid));
+    box.innerHTML = `<h2 style="margin-top:16px">Trace ${esc(rid)}</h2>` + table([["Stage", x => esc(words(x.stage))], ["Status", x => esc(words(x.status))], ["Model", x => esc(x.provider || "")], ["Detail", x => `<details style="margin:0"><summary>view</summary><pre class="mono" style="white-space:pre-wrap;margin:4px 0">${esc(JSON.stringify(x.validation || x.detail, null, 1))}</pre></details>`]], t.audit)
+      + `<h2 style="margin-top:16px">Model calls</h2>` + table([["Stage", x => esc(x.stage)], ["Model", x => esc(x.provider)], ["Status", x => esc(words(x.status))], ["Attempt", x => int(x.attempt), "num"], ["In / out", x => `${int(x.tokens_in)} / ${int(x.tokens_out)}`, "num"], ["Cost", x => inr(x.cost_inr), "num"], ["ms", x => int(x.latency_ms), "num"], ["Error", x => esc(x.error || "")]], t.ai_calls);
+    box.scrollIntoView({behavior: "smooth", block: "start"});
+  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+async function api(path, method = "GET") {
+  const r = await fetch("/api" + path, {method, headers: {Authorization: "Bearer " + token}});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 401 ? "Your session has ended. Sign in again from the procurement page." : r.status === 403 ? "This dashboard is for supplier agents and administrators." : d.error || "Request failed (" + r.status + ")");
+  return d;
+}
+function draw() {
+  $("#nav").innerHTML = TABS.map(t => `<button role="tab" aria-selected="${t[0] === tab}" data-tab="${t[0]}">${t[1]}</button>`).join("");
+  if (!D) return;
+  $("#mode").textContent = D.mode === "simulated" ? "Simulated data: offline mock models and prices" : "Live providers: " + D.providers.join(", ");
+  $("#view").innerHTML = V[tab]();
+}
+async function load() {
+  if (EMBED) return draw();
+  if (!token) { $("#view").innerHTML = `<p class="note">Sign in as a supplier agent or administrator first. <a href="/">Go to sign in</a></p>`; return; }
+  $("#view").classList.add("busy");
+  try { D = await api("/analytics?hours=" + $("#range").value); draw(); }
+  catch (e) { $("#view").innerHTML = `<p class="note">${esc(e.message)} <a href="/">Open the procurement page</a></p>`; }
+  $("#view").classList.remove("busy");
+}
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; if (!EMBED) history.replaceState(null, "", "#" + tab); draw(); }
+  else if (b.dataset.trace) trace(b.dataset.trace);
+  else if (b.id === "refresh") load();
+  else if (b.id === "bench") { b.disabled = true; b.textContent = "Running…"; try { await api("/benchmark/run", "POST"); await load(); } catch (e) { $("#berr").textContent = e.message; b.disabled = false; b.textContent = "Run comparison"; } }
+});
+$("#range").addEventListener("change", load);
+if (EMBED) ["#range", "#refresh", "header"].forEach(s => { $(s).style.display = "none"; });
+// One tooltip for all marks; built with textContent because labels can come from stored data.
+const tip = $("#tip");
+function showTip(el, x, y) {
+  const [title, rows] = JSON.parse(el.dataset.tip); tip.replaceChildren();
+  const h = document.createElement("div"); h.className = "mute"; h.textContent = title; tip.append(h);
+  rows.forEach(([v, label, color]) => { const d = document.createElement("div"); if (color) { const k = document.createElement("i"); k.className = "k"; k.style.background = color; d.append(k); }
+    const b = document.createElement("b"); b.textContent = v; const s = document.createElement("span"); s.className = "mute"; s.textContent = label; d.append(b, s); tip.append(d); });
+  tip.hidden = false; const w = tip.offsetWidth, hgt = tip.offsetHeight;
+  tip.style.left = Math.max(4, Math.min(x + 14, innerWidth - w - 8)) + "px"; tip.style.top = Math.max(4, Math.min(y + 14, innerHeight - hgt - 8)) + "px";
+}
+document.addEventListener("pointermove", e => { const el = e.target.closest?.("[data-tip]"); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
+document.addEventListener("focusin", e => { const el = e.target.closest?.("[data-tip]"); if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); } else tip.hidden = true; });
+draw(); load();
+</script>
+</body>
+</html>
