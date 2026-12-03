@@ -41,7 +41,8 @@ from app.security import RateLimiter, User, authenticate, login, logout, require
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 # "Save" writes JSON files into the project folder (saved/orders, saved/conversations). SAVE_DIR overrides the location.
-SAVE_DIR = Path(os.getenv("SAVE_DIR") or Path(__file__).resolve().parent.parent / "saved")
+# On Vercel only /tmp is writable, so saves go to /tmp/saved there.
+SAVE_DIR = Path(os.getenv("SAVE_DIR") or ("/tmp/saved" if os.getenv("VERCEL") else Path(__file__).resolve().parent.parent / "saved"))
 
 
 def _save_json(kind: str, name: str, doc: dict) -> dict:

@@ -35,6 +35,15 @@ class ModelSpec:
     schema_decoding: bool = False     # provider can be forced to follow our JSON schema while generating
 
 
+def on_vercel() -> bool:
+    """Vercel sets VERCEL=1. Its filesystem is read-only except /tmp, so local files must go there."""
+    return bool(os.getenv("VERCEL"))
+
+
+def _default_db_path() -> str:
+    return "/tmp/restaurantsupply.db" if on_vercel() else "restaurantsupply.db"
+
+
 def _production() -> bool:
     return os.getenv("APP_ENV", "development").lower() == "production"
 
@@ -42,7 +51,7 @@ def _production() -> bool:
 @dataclass
 class Settings:
     app_env: str = field(default_factory=lambda: "production" if _production() else "development")
-    db_path: str = field(default_factory=lambda: os.getenv("DB_PATH", "restaurantsupply.db"))
+    db_path: str = field(default_factory=lambda: os.getenv("DB_PATH") or _default_db_path())
     provider_mode: str = field(default_factory=lambda: os.getenv("PROVIDER_MODE", "auto"))
     # On by default in development; production must opt in (the demo needs it, real use does not).
     allow_fault_injection: bool = field(

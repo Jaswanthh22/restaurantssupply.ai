@@ -72,7 +72,7 @@ cp .env.example .env
 uvicorn app.api:app --reload
 ```
 
-Open <http://127.0.0.1:8000>, or run the Streamlit interface with `streamlit run streamlit_app.py`.
+Open <http://127.0.0.1:8000>, or run the Streamlit interface with `pip install -r requirements-streamlit.txt` then `streamlit run streamlit_app.py`.
 
 | Demo account | Role | Can |
 |---|---|---|
@@ -157,6 +157,24 @@ models may word answers differently. The **Run comparison** button on the dashbo
 
 ## Deployment
 
+**Vercel**
+
+The repository is ready for Vercel: `api/index.py` exposes the FastAPI app, `vercel.json` sends every URL to it,
+and `.vercelignore` keeps tests, docs and local databases out of the bundle.
+
+1. On vercel.com, choose **Add New → Project** and import this GitHub repository. Leave Framework Preset as
+   **Other**; no build or output settings are needed.
+2. Under **Settings → Environment Variables**, add `GEMINI_API_KEY`, `GROQ_API_KEY` and `MISTRAL_API_KEY`.
+   Optional: `APP_ENV=production` together with `DEMO_PASSWORD` (10+ characters, which then replaces `demo123`),
+   and `ALLOW_FAULT_INJECTION=1` for the evaluation demo.
+3. Do **not** set `OLLAMA_BASE_URL` (Vercel cannot reach a laptop) or `DB_PATH`.
+4. Deploy, then open `/api/health` and check `"mode": "live"`.
+
+Limits to know: Vercel only allows writes to `/tmp`, so the SQLite database lives at `/tmp/restaurantsupply.db`.
+It is re-seeded with the demo accounts on a cold start, is lost when the instance is recycled, and is not shared
+between instances. That is fine for a demo, but orders placed on Vercel are not permanent. For permanent data, use
+a host with a persistent disk (below). Each request may run for up to 60 seconds (`maxDuration` in `vercel.json`).
+
 **ByteXL Nimbus or any Python host**
 
 | Setting | Value |
@@ -175,7 +193,7 @@ docker run -p 8000:8000 -v supply-data:/data --env-file .env -e APP_ENV=producti
   -e DB_PATH=/data/restaurantsupply.db -e DEMO_PASSWORD='choose-a-long-one' restaurantsupply
 ```
 
-**Streamlit Community Cloud**: use `streamlit_app.py` as the main file and put the same variables in Secrets. Its
+**Streamlit Community Cloud**: use `streamlit_app.py` as the main file, install `requirements-streamlit.txt` (Streamlit was moved out of `requirements.txt` to keep the Vercel bundle small), and put the same variables in Secrets. Its
 storage is not durable across redeploys.
 
 After deploying:
